@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovilCoM | Taller de Reparación de Celulares</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para animaciones sutiles y scrollbar */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Animación de pulso para el estado activo del rastreador */
+        .pulse-ring {
+            box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+            animation: pulseRing 2s infinite;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- 1. BARRA DE NAVEGACIÓN FIJA (NAVBAR) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-lg shadow-brand-600/30 group-hover:bg-brand-700 transition-colors">
+                        <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">Movil<span class="text-brand-600">CoM</span></span>
+                        <span class="text-[10px] font-semibold tracking-wider text-slate-500 uppercase mt-0.5">Servicio Técnico</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Escritorio -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#inicio" class="hover:text-brand-600 transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-brand-600 transition-colors">Servicios</a>
+                    <a href="#cotizador" class="hover:text-brand-600 transition-colors">Cotizador</a>
+                    <a href="#seguimiento" class="hover:text-brand-600 transition-colors">Seguimiento</a>
+                    <a href="#contacto" class="hover:text-brand-600 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botón CTA y Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-brand-600/20 transition-all hover:-translate-y-0.5">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Agendar Cita</span>
+                    </a>
+                    <!-- Botón hamburguesa móvil -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 shadow-xl">
+            <nav class="flex flex-col space-y-1 text-base font-medium text-slate-700">
+                <a href="#inicio" class="mobile-link px-3 py-3 rounded-lg hover:bg-slate-50 hover:text-brand-600">Inicio</a>
+                <a href="#servicios" class="mobile-link px-3 py-3 rounded-lg hover:bg-slate-50 hover:text-brand-600">Servicios</a>
+                <a href="#cotizador" class="mobile-link px-3 py-3 rounded-lg hover:bg-slate-50 hover:text-brand-600">Cotizador</a>
+                <a href="#seguimiento" class="mobile-link px-3 py-3 rounded-lg hover:bg-slate-50 hover:text-brand-600">Seguimiento</a>
+                <a href="#contacto" class="mobile-link px-3 py-3 rounded-lg hover:bg-slate-50 hover:text-brand-600">Contacto</a>
+                <div class="pt-3">
+                    <a href="#contacto" class="mobile-link flex justify-center items-center gap-2 w-full bg-brand-600 text-white font-semibold py-3 rounded-xl shadow-md">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Agendar Cita</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. SECCIÓN HERO -->
+        <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-white border-b border-slate-100">
+            <!-- Elementos decorativos de fondo -->
+            <div class="absolute inset-0 -z-10 overflow-hidden">
+                <div class="absolute -top-40 -right-32 w-96 h-96 rounded-full bg-brand-50 blur-3xl opacity-80"></div>
+                <div class="absolute top-20 -left-20 w-72 h-72 rounded-full bg-emerald-50 blur-3xl opacity-70"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    <!-- Columna de texto -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <!-- Badge -->
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-xs sm:text-sm font-semibold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Diagnóstico Gratis • Reparación Express
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+                            Devolvemos la vida a tu celular <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-blue-500">hoy mismo</span>
+                        </h1>
+
+                        <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Especialistas en micro-electrónica, cambio de pantallas originales y baterías de alta duración. Servicio rápido, transparente y con garantía escrita de 90 días.
+                        </p>
+
+                        <!-- Botones principales -->
+                        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="#cotizador" class="inline-flex items-center justify-center gap-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5 text-base">
+                                <i class="fa-solid fa-calculator"></i>
+                                <span>Cotizar Reparación</span>
+                            </a>
+                            <a href="#seguimiento" class="inline-flex items-center justify-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-slate-900/15 transition-all hover:-translate-y-0.5 text-base">
+                                <i class="fa-solid fa-magnifying-glass-location"></i>
+                                <span>Rastrear mi Equipo</span>
+                            </a>
+                        </div>
+
+                        <!-- Métricas rápidas -->
+                        <div class="mt-10 pt-8 border-t border-slate-100 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">+4,500</div>
+                                <div class="text-xs sm:text-sm text-slate-500 font-medium">Equipos reparados</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">45 min</div>
+                                <div class="text-xs sm:text-sm text-slate-500 font-medium">Tiempo promedio</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">4.9/5</div>
+                                <div class="text-xs sm:text-sm text-slate-500 font-medium">Clientes felices</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna visual (Tarjeta ilustrativa) -->
+                    <div class="lg:col-span-5 relative flex justify-center">
+                        <div class="relative w-full max-w-md bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 text-white">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-brand-600/20 border border-brand-500/40 flex items-center justify-center text-brand-400">
+                                        <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold">Laboratorio MovilCoM</div>
+                                        <div class="text-xs text-slate-400">Estado: Recibiendo equipos</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En línea
+                                </span>
+                            </div>
+
+                            <!-- Lista de reparaciones comunes rápidas -->
+                            <div class="space-y-3.5">
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-800/70 border border-slate-700/50">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-display text-brand-400"></i>
+                                        <span class="text-sm font-medium">Pantalla iPhone / Android</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">45-60 min</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-800/70 border border-slate-700/50">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-battery-three-quarters text-emerald-400"></i>
+                                        <span class="text-sm font-medium">Cambio de Batería</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">30 min</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-800/70 border border-slate-700/50">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-bolt text-amber-400"></i>
+                                        <span class="text-sm font-medium">Puerto de Carga</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">60 min</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-brand-400"></i> 90 días garantía</span>
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-lock text-emerald-400"></i> Datos 100% seguros</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECCIÓN DE SERVICIOS -->
+        <section id="servicios" class="py-20 lg:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Soluciones Profesionales</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Nuestros Servicios Especializados</h2>
+                    <p class="mt-4 text-slate-600 text-lg">Trabajamos con repuestos de calidad OEM/Original y herramientas de precisión para que tu dispositivo quede como nuevo.</p>
+                </div>
+
+                <!-- Grid de 6 tarjetas de servicios -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Servicio 1 -->
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl mb-5 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Cambio de Pantalla</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">Reemplazo de displays OLED, AMOLED y LCD por roturas, manchas, líneas o fallas táctiles con sellado profesional.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-slate-500 flex items-center gap-1.5"><i class="fa-regular fa-clock text-brand-600"></i> 45 - 60 min</span>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Garantía 90 días</span>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 2 -->
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-battery-full"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Reemplazo de Batería</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">Recupera la autonomía original si tu celular se descarga rápido, se apaga repentinamente o tiene batería inflada.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-slate-500 flex items-center gap-1.5"><i class="fa-regular fa-clock text-emerald-600"></i> 30 min</span>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Garantía 90 días</span>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 3 -->
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-plug-circle-bolt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Puerto de Carga</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">Limpieza ultrasónica o micro-soldadura de conectores Tipo-C y Lightning cuando el equipo no carga o hace falso contacto.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-slate-500 flex items-center gap-1.5"><i class="fa-regular fa-clock text-amber-600"></i> 45 - 90 min</span>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Garantía 90 días</span>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 4 -->
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-5 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-droplet-slash"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Daño por Líquidos</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">Deshumidificación profesional, baño químico ultrasónico y reconstrucción de pistas oxidadas en placa madre.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-slate-500 flex items-center gap-1.5"><i class="fa-regular fa-clock text-cyan-600"></i> 24 - 48 hrs</span>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Garantía 30 días</span>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 5 -->
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center text-2xl mb-5 group-hover:bg-violet-600 group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-camera-rotate"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Cámaras y Audio</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">Reparación de lentes rotos, enfoque borroso, altavoces distorsionados, auriculares de llamada y micrófonos.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-slate-500 flex items-center gap-1.5"><i class="fa-regular fa-clock text-violet-600"></i> 60 min</span>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Garantía 90 días</span>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 6 -->
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-2xl mb-5 group-hover:bg-slate-900 group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Software y Desbloqueo</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">Actualización de sistema operativo, eliminación de virus, recuperación de datos y solución a equipos en logo.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-slate-500 flex items-center gap-1.5"><i class="fa-regular fa-clock text-slate-700"></i> 1 - 2 hrs</span>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Garantía 30 días</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. COTIZADOR INTERACTIVO DE REPARACIONES -->
+        <section id="cotizador" class="py-20 lg:py-24 bg-slate-900 text-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-brand-400 font-bold text-sm uppercase tracking-wider">Transparencia Total</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold">Cotizador Rápido de Reparaciones</h2>
+                    <p class="mt-3 text-slate-400 text-base sm:text-lg">Selecciona tu equipo y falla para obtener un precio estimado referencial al instante.</p>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <!-- Selectores -->
+                        <div class="md:col-span-7 space-y-5">
+                            <div>
+                                <label for="calc-brand" class="block text-sm font-semibold text-slate-300 mb-2">1. Selecciona la Marca</label>
+                                <select id="calc-brand" class="w-full bg-slate-900 border border-slate-600 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
+                                    <option value="apple">Apple (iPhone)</option>
+                                    <option value="samsung">Samsung (Galaxy)</option>
+                                    <option value="xiaomi">Xiaomi / Redmi / POCO</option>
+                                    <option value="motorola">Motorola (Moto)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="calc-model" class="block text-sm font-semibold text-slate-300 mb-2">2. Gama / Modelo aproximado</label>
+                                <select id="calc-model" class="w-full bg-slate-900 border border-slate-600 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
+                                    <!-- Se llena dinámicamente con JS -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="calc-issue" class="block text-sm font-semibold text-slate-300 mb-2">3. Tipo de Falla</label>
+                                <select id="calc-issue" class="w-full bg-slate-900 border border-slate-600 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
+                                    <option value="screen">Cambio de Pantalla</option>
+                                    <option value="battery">Reemplazo de Batería</option>
+                                    <option value="charging">Puerto de Carga</option>
+                                    <option value="camera">Cámaras o Audio</option>
+                                    <option value="liquid">Daño por Líquidos (Limpieza)</option>
+                                    <option value="software">Software / Desbloqueo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Resultado de la cotización -->
+                        <div class="md:col-span-5 bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-700/80 text-center flex flex-col justify-between h-full">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">Estimado Referencial</span>
+                                <div class="mt-3 flex items-baseline justify-center gap-1">
+                                    <span class="text-2xl font-bold text-brand-400">$</span>
+                                    <span id="calc-price" class="text-5xl font-extrabold text-white tracking-tight">--</span>
+                                    <span class="text-sm font-medium text-slate-400 ml-1">USD</span>
+                                </div>
+                                <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-emerald-400">
+                                    <i class="fa-regular fa-clock"></i>
+                                    <span>Tiempo est: <strong id="calc-time">--</strong></span>
+                                </div>
+                                <p class="mt-4 text-xs text-slate-400 leading-relaxed">
+                                    *El precio incluye mano de obra, repuesto de alta calidad y garantía escrita. Valor final confirmado tras diagnóstico gratuito.
+                                </p>
+                            </div>
+
+                            <button id="btn-agendar-cotizacion" type="button" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-semibold py-3.5 px-5 rounded-xl shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-0.5">
+                                <span>Agendar esta reparación</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. RASTREADOR DE REPARACIÓN EN VIVO -->
+        <section id="seguimiento" class="py-20 lg:py-24 bg-white border-b border-slate-100">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Seguimiento en Tiempo Real</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Rastrea tu Reparación</h2>
+                    <p class="mt-3 text-slate-600 text-base sm:text-lg">Ingresa tu código de orden para consultar el avance actual de tu dispositivo.</p>
+                </div>
+
+                <!-- Buscador -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <form id="track-form" class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-hashtag absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="track-input" placeholder="Ej: MC-1001" class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium uppercase focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all" required>
+                        </div>
+                        <button type="submit" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-brand-600 text-white font-semibold px-7 py-3.5 rounded-xl transition-colors shadow-md">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Consultar Estado</span>
+                        </button>
+                    </form>
+
+                    <!-- Códigos de prueba rápidos -->
+                    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="font-medium">Códigos de prueba:</span>
+                        <button type="button" data-code="MC-1001" class="demo-code-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-600 font-mono font-semibold transition-colors">MC-1001</button>
+                        <button type="button" data-code="MC-1002" class="demo-code-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-600 font-mono font-semibold transition-colors">MC-1002</button>
+                        <button type="button" data-code="MC-1003" class="demo-code-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-600 font-mono font-semibold transition-colors">MC-1003</button>
+                    </div>
+
+                    <!-- Mensaje de error si no se encuentra -->
+                    <div id="track-error" class="hidden mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-3 fade-in">
+                        <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                        <span>No encontramos una orden con ese código. Verifica e intenta nuevamente (o prueba con MC-1001, MC-1002, MC-1003).</span>
+                    </div>
+
+                    <!-- Panel de resultados -->
+                    <div id="track-result" class="hidden mt-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm fade-in">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+                            <div>
+                                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Orden <span id="res-code" class="text-slate-800 font-mono">MC-1001</span></div>
+                                <h3 id="res-device" class="text-xl font-bold text-slate-900 mt-0.5">iPhone 13 Pro</h3>
+                                <p id="res-service" class="text-sm text-slate-500">Cambio de Pantalla OLED</p>
+                            </div>
+                            <span id="res-badge" class="inline-flex self-start sm:self-center items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span id="res-status-text">Listo para Retirar</span>
+                            </span>
+                        </div>
+
+                        <!-- Barra de progreso visual (4 pasos) -->
+                        <div class="relative mb-8">
+                            <!-- Línea de fondo -->
+                            <div class="hidden sm:block absolute top-5 left-0 right-0 h-1 bg-slate-200 rounded-full -z-0"></div>
+                            <!-- Línea de progreso activa -->
+                            <div id="progress-bar-fill" class="hidden sm:block absolute top-5 left-0 h-1 bg-brand-600 rounded-full transition-all duration-500 -z-0" style="width: 0%;"></div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 relative z-10">
+                                <!-- Paso 1 -->
+                                <div class="step-item flex flex-col items-center text-center" data-step="1">
+                                    <div class="step-circle w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 bg-white border-slate-300 text-slate-400 transition-all">
+                                        <i class="fa-solid fa-inbox"></i>
+                                    </div>
+                                    <span class="step-label mt-2 text-xs font-semibold text-slate-500">Recibido</span>
+                                </div>
+                                <!-- Paso 2 -->
+                                <div class="step-item flex flex-col items-center text-center" data-step="2">
+                                    <div class="step-circle w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 bg-white border-slate-300 text-slate-400 transition-all">
+                                        <i class="fa-solid fa-stethoscope"></i>
+                                    </div>
+                                    <span class="step-label mt-2 text-xs font-semibold text-slate-500">Diagnóstico</span>
+                                </div>
+                                <!-- Paso 3 -->
+                                <div class="step-item flex flex-col items-center text-center" data-step="3">
+                                    <div class="step-circle w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 bg-white border-slate-300 text-slate-400 transition-all">
+                                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                                    </div>
+                                    <span class="step-label mt-2 text-xs font-semibold text-slate-500">En Reparación</span>
+                                </div>
+                                <!-- Paso 4 -->
+                                <div class="step-item flex flex-col items-center text-center" data-step="4">
+                                    <div class="step-circle w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 bg-white border-slate-300 text-slate-400 transition-all">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <span class="step-label mt-2 text-xs font-semibold text-slate-500">Listo para Retirar</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Observaciones técnicas -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 text-sm">
+                            <div class="font-bold text-slate-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-check text-brand-600"></i>
+                                Observaciones del Técnico
+                            </div>
+                            <p id="res-notes" class="text-slate-600 leading-relaxed"></p>
+                            <div class="mt-3 pt-3 border-t border-slate-200/70 flex flex-wrap justify-between gap-2 text-xs text-slate-500">
+                                <span>Cliente: <strong id="res-client" class="text-slate-700">--</strong></span>
+                                <span>Última actualización: <strong id="res-date" class="text-slate-700">--</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SECCIÓN DE GARANTÍA Y CONFIANZA -->
+        <section class="py-16 lg:py-20 bg-slate-50 border-b border-slate-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Pilar 1 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900">Garantía de 90 días</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Cobertura escrita sobre el repuesto instalado y mano de obra.</p>
+                        </div>
+                    </div>
+                    <!-- Pilar 2 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900">Repuestos certificados</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Trabajamos únicamente con piezas de grado OEM y Original.</p>
+                        </div>
+                    </div>
+                    <!-- Pilar 3 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900">Técnicos especializados</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Personal certificado en micro-soldadura y placas madre.</p>
+                        </div>
+                    </div>
+                    <!-- Pilar 4 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-user-lock"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900">Privacidad garantizada</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Tus fotos, contactos y archivos nunca son accedidos ni borrados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SECCIÓN DE CONTACTO Y RESERVA DE CITA -->
+        <section id="contacto" class="py-20 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+                    <!-- Información del taller -->
+                    <div class="lg:col-span-5">
+                        <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Visítanos o Escríbenos</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Agenda tu Revisión Gratuita</h2>
+                        <p class="mt-4 text-slate-600 leading-relaxed">
+                            Reserva un turno prioritario para que nuestro técnico tenga listo tu repuesto y puedas retirar tu celular el mismo día sin filas.
+                        </p>
+
+                        <div class="mt-8 space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-slate-100 text-brand-600 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Dirección del Taller</h4>
+                                    <p class="text-sm text-slate-600">Calle 12 de Febrero y Amazonas (esquina), Gualaquiza, Ecuador</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-slate-100 text-brand-600 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Horario de Atención</h4>
+                                    <p class="text-sm text-slate-600">9:00 AM a 12:00 PM y de 5:00 PM a 9:00 PM</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-slate-100 text-brand-600 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Teléfono / WhatsApp</h4>
+                                    <p class="text-sm text-slate-600">0996966660</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botón directo WhatsApp -->
+                        <div class="mt-8">
+                            <a href="https://wa.me/593996966660?text=Hola%20MovilCoM,%20necesito%20informaci%C3%B3n%20sobre%20la%20reparaci%C3%B3n%20de%20mi%20celular" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>Chatear por WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Reserva -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
+                            <h3 class="text-xl font-bold text-slate-900 mb-6">Formulario de Cita</h3>
+
+                            <form id="booking-form" class="space-y-5">
+                                <div class="grid sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="book-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nombre Completo</label>
+                                        <input type="text" id="book-name" placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all" required>
+                                    </div>
+                                    <div>
+                                        <label for="book-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Teléfono / WhatsApp</label>
+                                        <input type="tel" id="book-phone" placeholder="0996966660" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all" required>
+                                    </div>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="book-device" class="block text-sm font-semibold text-slate-700 mb-1.5">Marca y Modelo del Celular</label>
+                                        <input type="text" id="book-device" placeholder="Ej: iPhone 13 / Galaxy S23" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all" required>
+                                    </div>
+                                    <div>
+                                        <label for="book-date" class="block text-sm font-semibold text-slate-700 mb-1.5">Fecha Preferida</label>
+                                        <input type="date" id="book-date" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all" required>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="book-issue" class="block text-sm font-semibold text-slate-700 mb-1.5">Descripción del Problema</label>
+                                    <textarea id="book-issue" rows="3" placeholder="Cuéntanos brevemente qué le pasó a tu equipo..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all resize-none" required></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-4 rounded-xl shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2 text-base">
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                    <span>Confirmar Cita</span>
+                                </button>
+                            </form>
+
+                            <!-- Mensaje de confirmación (reemplaza alert()) -->
+                            <div id="booking-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 fade-in">
+                                <div class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-2xl text-emerald-600 mt-0.5"></i>
+                                    <div>
+                                        <h4 class="font-bold text-base">¡Cita Agendada con Éxito!</h4>
+                                        <p class="text-sm mt-1 text-emerald-700" id="booking-success-text">
+                                            Hemos recibido tu solicitud. Te contactaremos en breve por WhatsApp para confirmar la disponibilidad del repuesto.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. PIE DE PÁGINA (FOOTER) -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <span class="text-lg font-extrabold text-white tracking-tight">Movil<span class="text-brand-400">CoM</span></span>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm font-medium">
+                    <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+                <div class="text-sm text-slate-500 text-center md:text-right">
+                    <p>Calle 12 de Febrero y Amazonas (esquina), Gualaquiza • WhatsApp: <a href="https://wa.me/593996966660?text=Hola%20MovilCoM,%20necesito%20informaci%C3%B3n%20sobre%20la%20reparaci%C3%B3n%20de%20mi%20celular" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-emerald-400 transition-colors">0996966660</a></p>
+                    <p class="mt-1">© <span id="current-year">2026</span> MovilCoM. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/593996966660?text=Hola%20MovilCoM,%20necesito%20informaci%C3%B3n%20sobre%20la%20reparaci%C3%B3n%20de%20mi%20celular" target="_blank" rel="noopener noreferrer" aria-label="Escribir a MovilCoM por WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-600/35 flex items-center justify-center transition-all hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- JAVASCRIPT INTERACTIVO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Actualizar año en el footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Establecer fecha mínima de hoy en el formulario de citas
+            const dateInput = document.getElementById('book-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+
+            // =========================================
+            // 1. MENÚ MÓVIL
+            // =========================================
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // =========================================
+            // 2. COTIZADOR INTERACTIVO
+            // =========================================
+            const modelsByBrand = {
+                apple: [
+                    { label: 'iPhone 15 / 15 Pro / 16 Series', multiplier: 1.45 },
+                    { label: 'iPhone 13 / 14 Series', multiplier: 1.2 },
+                    { label: 'iPhone 11 / 12 Series', multiplier: 1.0 },
+                    { label: 'iPhone X / XR / SE', multiplier: 0.85 }
+                ],
+                samsung: [
+                    { label: 'Galaxy S23 / S24 Ultra', multiplier: 1.35 },
+                    { label: 'Galaxy S20 / S21 / S22 Series', multiplier: 1.1 },
+                    { label: 'Galaxy A54 / A55 / A34', multiplier: 0.85 },
+                    { label: 'Galaxy A14 / A24 / Serie M', multiplier: 0.7 }
+                ],
+                xiaomi: [
+                    { label: 'Xiaomi 13 / 14 Series', multiplier: 1.15 },
+                    { label: 'Redmi Note 12 / 13 Pro', multiplier: 0.8 },
+                    { label: 'POCO X5 / X6 / F5', multiplier: 0.85 },
+                    { label: 'Redmi A / Serie básica', multiplier: 0.65 }
+                ],
+                motorola: [
+                    { label: 'Motorola Edge 40 / 50', multiplier: 1.1 },
+                    { label: 'Moto G84 / G72 / G54', multiplier: 0.8 },
+                    { label: 'Moto G32 / G23 / E13', multiplier: 0.65 }
+                ]
+            };
+
+            const baseIssues = {
+                screen: { name: 'Cambio de Pantalla', basePrice: 85, time: '45 - 60 min' },
+                battery: { name: 'Reemplazo de Batería', basePrice: 40, time: '30 min' },
+                charging: { name: 'Puerto de Carga', basePrice: 35, time: '45 - 90 min' },
+                camera: { name: 'Cámaras o Audio', basePrice: 50, time: '60 min' },
+                liquid: { name: 'Daño por Líquidos (Limpieza)', basePrice: 45, time: '24 - 48 hrs' },
+                software: { name: 'Software / Desbloqueo', basePrice: 25, time: '1 - 2 hrs' }
+            };
+
+            const brandSelect = document.getElementById('calc-brand');
+            const modelSelect = document.getElementById('calc-model');
+            const issueSelect = document.getElementById('calc-issue');
+            const priceDisplay = document.getElementById('calc-price');
+            const timeDisplay = document.getElementById('calc-time');
+            const btnAgendarCotizacion = document.getElementById('btn-agendar-cotizacion');
+
+            function populateModels() {
+                const brand = brandSelect.value;
+                const models = modelsByBrand[brand] || [];
+                modelSelect.innerHTML = '';
+                models.forEach((m, index) => {
+                    const opt = document.createElement('option');
+                    opt.value = m.multiplier;
+                    opt.textContent = m.label;
+                    if (index === 1) opt.selected = true; // Opción intermedia por defecto
+                    modelSelect.appendChild(opt);
+                });
+                calculateQuote();
+            }
+
+            function calculateQuote() {
+                const multiplier = parseFloat(modelSelect.value) || 1;
+                const issue = baseIssues[issueSelect.value];
+                const estimated = Math.round((issue.basePrice * multiplier) / 5) * 5; // Redondeo a múltiplos de 5
+                priceDisplay.textContent = estimated;
+                timeDisplay.textContent = issue.time;
+            }
+
+            brandSelect.addEventListener('change', populateModels);
+            modelSelect.addEventListener('change', calculateQuote);
+            issueSelect.addEventListener('change', calculateQuote);
+
+            // Inicializar cotizador
+            populateModels();
+
+            // Prellenar formulario al hacer clic en "Agendar esta reparación"
+            btnAgendarCotizacion.addEventListener('click', () => {
+                const brandText = brandSelect.options[brandSelect.selectedIndex].text.split(' ')[0];
+                const modelText = modelSelect.options[modelSelect.selectedIndex].text;
+                const issueText = baseIssues[issueSelect.value].name;
+                const priceText = priceDisplay.textContent;
+
+                document.getElementById('book-device').value = `${brandText} - ${modelText}`;
+                document.getElementById('book-issue').value = `Solicito: ${issueText}. (Cotización referencial en web: $${priceText} USD)`;
+
+                // Desplazar suavemente hacia el formulario de contacto
+                document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('book-name').focus();
+            });
+
+            // =========================================
+            // 3. RASTREADOR DE REPARACIÓN EN VIVO
+            // =========================================
+            const repairOrders = {
+                'MC-1001': {
+                    client: 'Carlos Mendoza',
+                    device: 'iPhone 13 Pro (256GB)',
+                    service: 'Cambio de Pantalla OLED Original',
+                    step: 4, // 1: Recibido, 2: Diagnóstico, 3: En Reparación, 4: Listo
+                    statusText: 'Listo para Retirar',
+                    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    dotClass: 'bg-emerald-500',
+                    date: 'Hoy, 10:45 AM',
+                    notes: 'Pantalla instalada y calibrada con True Tone. Se realizaron pruebas de táctil, Face ID y resistencia básica. El equipo se encuentra cargado al 85% listo para entrega.'
+                },
+                'MC-1002': {
+                    client: 'María José López',
+                    device: 'Samsung Galaxy S23',
+                    service: 'Reemplazo de Batería y Puerto de Carga',
+                    step: 3,
+                    statusText: 'En Reparación',
+                    badgeClass: 'bg-brand-50 text-brand-700 border-brand-200',
+                    dotClass: 'bg-brand-600 animate-pulse',
+                    date: 'Hoy, 11:15 AM',
+                    notes: 'El técnico ya reemplazó la batería nueva. Actualmente se está realizando micro-soldadura en el flex de carga y prueba de amperaje de carga rápida.'
+                },
+                'MC-1003': {
+                    client: 'Andrés Herrera',
+                    device: 'Xiaomi Redmi Note 12 Pro',
+                    service: 'Revisión por Daño de Líquidos',
+                    step: 2,
+                    statusText: 'En Diagnóstico',
+                    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+                    dotClass: 'bg-amber-500 animate-pulse',
+                    date: 'Hoy, 09:30 AM',
+                    notes: 'El equipo ingresó al área de deshumidificación. Estamos evaluando la placa madre en microscopio para descartar cortocircuitos por sulfato.'
+                }
+            };
+
+            const trackForm = document.getElementById('track-form');
+            const trackInput = document.getElementById('track-input');
+            const trackResult = document.getElementById('track-result');
+            const trackError = document.getElementById('track-error');
+            const demoCodeBtns = document.querySelectorAll('.demo-code-btn');
+
+            function renderOrderStatus(code) {
+                const cleanCode = code.trim().toUpperCase();
+                const order = repairOrders[cleanCode];
+
+                if (!order) {
+                    trackResult.classList.add('hidden');
+                    trackError.classList.remove('hidden');
+                    return;
+                }
+
+                trackError.classList.add('hidden');
+                trackResult.classList.remove('hidden');
+
+                // Rellenar datos
+                document.getElementById('res-code').textContent = cleanCode;
+                document.getElementById('res-device').textContent = order.device;
+                document.getElementById('res-service').textContent = order.service;
+                document.getElementById('res-notes').textContent = order.notes;
+                document.getElementById('res-client').textContent = order.client;
+                document.getElementById('res-date').textContent = order.date;
+                document.getElementById('res-status-text').textContent = order.statusText;
+
+                const badge = document.getElementById('res-badge');
+                badge.className = `inline-flex self-start sm:self-center items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border ${order.badgeClass}`;
+                badge.firstElementChild.className = `w-2 h-2 rounded-full ${order.dotClass}`;
+
+                // Actualizar barra de progreso
+                const progressPercentages = { 1: '0%', 2: '33%', 3: '66%', 4: '100%' };
+                document.getElementById('progress-bar-fill').style.width = progressPercentages[order.step];
+
+                // Actualizar círculos de los pasos
+                const stepItems = document.querySelectorAll('.step-item');
+                stepItems.forEach(item => {
+                    const stepNum = parseInt(item.getAttribute('data-step'));
+                    const circle = item.querySelector('.step-circle');
+                    const label = item.querySelector('.step-label');
+
+                    // Reset clases
+                    circle.className = 'step-circle w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 transition-all';
+                    label.className = 'step-label mt-2 text-xs font-semibold transition-colors';
+
+                    if (stepNum < order.step) {
+                        // Completado
+                        circle.classList.add('bg-brand-600', 'border-brand-600', 'text-white');
+                        label.classList.add('text-brand-700');
+                    } else if (stepNum === order.step) {
+                        // Activo actual
+                        if (order.step === 4) {
+                            circle.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
+                            label.classList.add('text-emerald-700', 'font-bold');
+                        } else {
+                            circle.classList.add('bg-brand-600', 'border-brand-600', 'text-white', 'pulse-ring');
+                            label.classList.add('text-brand-700', 'font-bold');
+                        }
+                    } else {
+                        // Pendiente
+                        circle.classList.add('bg-white', 'border-slate-300', 'text-slate-400');
+                        label.classList.add('text-slate-400');
+                    }
+                });
+            }
+
+            trackForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                renderOrderStatus(trackInput.value);
+            });
+
+            demoCodeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const code = btn.getAttribute('data-code');
+                    trackInput.value = code;
+                    renderOrderStatus(code);
+                });
+            });
+
+            // =========================================
+            // 4. FORMULARIO DE RESERVA DE CITA
+            // =========================================
+            const bookingForm = document.getElementById('booking-form');
+            const bookingSuccess = document.getElementById('booking-success');
+            const bookingSuccessText = document.getElementById('booking-success-text');
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('book-name').value.trim();
+                const device = document.getElementById('book-device').value.trim();
+                const date = document.getElementById('book-date').value;
+
+                bookingSuccessText.innerHTML = `Gracias <strong>${name}</strong>. Hemos reservado tu diagnóstico gratuito para tu <strong>${device}</strong> el día <strong>${date}</strong>. Te confirmaremos por WhatsApp en unos minutos.`;
+                bookingSuccess.classList.remove('hidden');
+                bookingForm.reset();
+
+                // Restaurar fecha mínima de hoy
+                if (dateInput) {
+                    const today = new Date().toISOString().split('T')[0];
+                    dateInput.value = today;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
